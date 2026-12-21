@@ -1,0 +1,26 @@
+# R e RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.bcf
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.run.xml
+*.toc
+
+# Arquivos temporários
+*.tmp
+*~
+
+# Credenciais
+.Renviron
+.env

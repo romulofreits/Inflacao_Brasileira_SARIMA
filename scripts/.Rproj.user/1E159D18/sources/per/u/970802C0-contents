@@ -1,0 +1,36 @@
+rm(list = ls())
+
+# dados
+data(cars); attach(cars)
+
+# gráfico dos dados
+plot(speed, dist, xlab = "velocidade", ylab = "distância")
+
+# variável dummy
+d = ifelse(speed <= 12, 0, 1)
+
+# ajuste sem dummy 
+ajuste = lm(dist ~ -1 + speed)
+
+# ajuste com dummy 
+ajuste.d = lm(dist ~ -1 + speed + I(speed*d))
+
+# sumário dos dois ajustes
+summary(ajuste)
+summary(ajuste.d)
+
+
+# coeficientes
+b1 = ajuste.d$coeff[[1]]
+b2 = ajuste.d$coeff[[2]]
+
+# gráfico ajustes
+plot(speed, dist, xlab="velocidade", ylab="distância", xlim=c(0,25), ylim=c(0,120))
+abline(ajuste, col = "red")
+segments(0, 0, 12, 12*b1, lty = 1, col = "blue")
+segments(12, 12*b1, 26, 26*(b1+b2), lty = 1, col = "blue")
+legend("topleft", legend = c("sem dummy", "com dummy"), lty = c(1, 1), col = c("red", "blue"), bty = "n")
+
+# testes de normalidade
+library(tseries, quietly = T)
+

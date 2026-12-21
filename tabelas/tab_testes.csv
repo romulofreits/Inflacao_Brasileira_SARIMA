@@ -1,0 +1,6 @@
+"Teste";"Hipótese nula";"Estatística";"Valor-p"
+"Shapiro-Wilk";"Normalidade";"0,915";"< 0,001"
+"Ljung-Box (12 defasagens)";"Ausência de autocorrelação";"211,920";"< 0,001"
+"Ljung-Box (24 defasagens)";"Ausência de autocorrelação";"223,503";"< 0,001"
+"Kruskal-Wallis (meses)";"Distribuição igual entre os meses do ano";"49,850";"< 0,001"
+"Fligner-Killeen (períodos)";"Variância igual entre os períodos";"33,077";"< 0,001"
